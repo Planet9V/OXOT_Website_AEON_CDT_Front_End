@@ -29,5 +29,13 @@
 **Date**: 2025-12-11
 **Decision**: Next.js + Tailwind + Three.js
 **Rationale**:
-*   Standard industry stack for high-performance React apps.
-*   Three.js is the gold standard for WebGL/3D on the web.
+## [DEC-005] SaaS Template Selection
+**Date**: 2025-12-11
+**Context**: User requested "Best-in-Class" Next.js SaaS template with 3D support.
+**Research**: Evaluated "Next SaaS Starter", "ShipFast", and "Aceternity".
+**Findings**: Most SaaS templates are heavy on billing/auth but zero on 3D. Integrating a heavy template often conflicts with the delicate WebGL context required for Digital Twins.
+**Decision**: Use a **Clean Next.js 14 App Router** foundation and install `React-Three-Fiber` manually.
+**Rationale**:
+*   Maximum performance for 3D (no template bloat).
+*   Full control over the rendering pipeline.
+*   We can easily add Auth/SaaS libraries (Clerk/Stripe) later as modular components, rather than dismantling a monolithic template.

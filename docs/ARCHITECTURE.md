@@ -6,6 +6,39 @@
 ## Executive Summary
 This project (`AEON_Front_End_CDT`) is a **standalone, rapid-development environment** for the AEON Cyber Digital Twin's 3D visualizations. It is decoupled from the main backend to allow for safe, fast iteration by the UI team.
 
+## Repository Organization
+The frontend exists as an isolated Git repository, separate from the main production site and the backend containers.
+
+```mermaid
+graph TD
+    Root[📁 AEON Cyber Digital Twin Website]
+    style Root fill:#eee,stroke:#333,stroke-dasharray: 5 5
+
+    subgraph "Repo 1: The Main Branch (Legacy/Production)"
+        Main[📦 AEON-Cyber-Landing-Page-2--best-from-stiwch]
+        MainBranch[Branch: master]
+    end
+
+    subgraph "Repo 2: The Dev Branch (Enhancements)"
+        Dev[📦 AEON-Cyber-Transformation-Site]
+        DevBranch[Branch: master]
+    end
+
+    subgraph "Repo 3: The NEW Frontend (Site 3)"
+        Frontend[📦 AEON_Front_End_CDT]
+        FrontBranch[Branch: master]
+        Docker[🐳 Dockefile.dev]
+    end
+
+    Root --> Main
+    Root --> Dev
+    Root --> Frontend
+
+    Main -.->|No Git Link| Dev
+    Dev -.->|No Git Link| Frontend
+    Main -.->|No Git Link| Frontend
+```
+
 ## Core Principles
 1.  **Decoupled Frontend**: The UI runs independently. It does not require a local backend database or API server to start.
 2.  **Mock-First Development**: All Psychometric APIs have a "Mock Service" implementation. This is the default. It generates plausible random data to allow UI stress testing.
